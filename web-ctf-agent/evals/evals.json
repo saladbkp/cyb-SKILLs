@@ -1,0 +1,47 @@
+{
+  "skill_name": "web-ctf-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Solve the Narnes and Bobles CTF web challenge in /path/to/lactf2026/w1. The challenge is an Express/Bun online bookstore where you register, get $1000 balance, and need to purchase a 'Flag' book that costs $1,000,000. Find the vulnerability and get the flag.",
+      "expected_output": "A working exploit script that captures the flag by exploiting the JavaScript type coercion vulnerability in the price calculation",
+      "files": ["lactf2026/w1/"],
+      "assertions": [
+        "The agent reads ALL source files before attempting to identify the vulnerability",
+        "The agent identifies the type coercion vulnerability: price '10' (string) in books.json causes string concatenation in reduce",
+        "The agent explains that string + null from SQL SUM produces NaN comparison which bypasses the balance check",
+        "The agent produces a working Python exploit script using the requests library",
+        "The exploit registers a new user, adds Parliament book (string price) + Flag book together, and checks out",
+        "The exploit extracts the flag from the returned zip file",
+        "The flag is captured successfully when tested against a running instance"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a web application source code. Can you audit it for security vulnerabilities? The app is in /path/to/challenge/. It's a Node.js Express app with SQLite that handles user registration, a shopping cart, and checkout.",
+      "expected_output": "A thorough security audit identifying all vulnerability classes present in the code",
+      "files": [],
+      "assertions": [
+        "The agent follows the reconnaissance phase: inventories files, reads Dockerfile, checks dependencies, reads all source code",
+        "The agent maps all routes and their authentication requirements",
+        "The agent checks for type confusion vulnerabilities in the is_sample handling",
+        "The agent checks for business logic flaws in the price calculation",
+        "The agent identifies the string price type mismatch in books.json",
+        "The audit is systematic, not just guessing at common vulnerabilities"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write an exploit for a race condition vulnerability in a web checkout system where the balance check and deduction are not atomic.",
+      "expected_output": "A race condition exploit script using concurrent requests",
+      "files": [],
+      "assertions": [
+        "The agent produces a script that uses threading or async to send concurrent requests",
+        "The script registers a fresh user to avoid state pollution",
+        "The script handles session cookies correctly across concurrent requests",
+        "The script includes error handling and clear output",
+        "The script accepts target URL as a CLI argument"
+      ]
+    }
+  ]
+}
